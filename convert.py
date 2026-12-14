@@ -21,12 +21,12 @@ import zlib
 import cv2
 
 # ============================== CONFIG ======================================
-VIDEO_PATH = "video.mp4"
-OUTPUT_DIR = "output"
+VIDEO_PATH = sys.argv[1] if len(sys.argv) > 1 else "video.mp4"
+OUTPUT_DIR = sys.argv[2] if len(sys.argv) > 2 else "output"
 
-WIDTH = 256          # 256x144 = 144p (16:9)
-HEIGHT = 144
-FPS = 60             # 60 or 30 (30 is MUCH lighter on bandwidth + Luau CPU)
+WIDTH = int(os.environ.get("WIDTH", 256))
+HEIGHT = int(os.environ.get("HEIGHT", 144))
+FPS = int(os.environ.get("FPS", 60))     # 60 or 30
 
 ZLIB_LEVEL = 9
 MAX_CHUNK_MB = 1.0   # warn if a Base64 chunk is bigger than this
