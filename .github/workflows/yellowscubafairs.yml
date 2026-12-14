@@ -31,7 +31,7 @@ jobs:
           for f in videos/*.mp4; do
             name=$(basename "$f" .mp4)
             rm -rf "$name"
-            python convert.py "$f" "$name"
+            python convert.py "$f" "$name" || echo "SKIPPED $f"
           done
 
       - name: Commit results
